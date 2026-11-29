@@ -1,5 +1,3 @@
-Te lo dejo corregido para el README, sin credenciales y con la configuración de permisos de MySQL para el usuario `dev`. También mantengo la explicación de la conexión con Angular.
-
 # API REST de Usuarios
 
 API REST desarrollada con Spring Boot 4.2.0, Java 25, Spring Data JPA, MySQL, Lombok y Jakarta Validation.
