@@ -92,6 +92,7 @@ public class UserServiceJpa implements UserService {
         user.setApellido(datos.apellido().trim());
         user.setEmail(datos.email().trim().toLowerCase());
         user.setImagen(datos.imagen().trim());
+        user.setPassword(datos.password().trim());
     }
 
     private UserDto convertirADto(User user) {
@@ -100,7 +101,8 @@ public class UserServiceJpa implements UserService {
                 user.getNombre(),
                 user.getApellido(),
                 user.getEmail(),
-                user.getImagen()
+                user.getImagen(),
+                user.getPassword()
         );
     }
 }

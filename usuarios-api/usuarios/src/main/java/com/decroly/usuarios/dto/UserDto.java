@@ -5,6 +5,7 @@ public record UserDto(
         String nombre,
         String apellido,
         String email,
-        String imagen
+        String imagen,
+        String password
 ) {
 }

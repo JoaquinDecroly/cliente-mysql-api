@@ -30,4 +30,7 @@ public class User {
 
     @Column(nullable = false, length = 500)
     private String imagen;
+
+    @Column(nullable = false)
+    private String password;
 }

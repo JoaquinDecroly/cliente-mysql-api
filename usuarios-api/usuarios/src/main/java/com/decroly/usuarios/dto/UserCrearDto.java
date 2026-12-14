@@ -28,6 +28,10 @@ public record UserCrearDto(
         @NotBlank(message = "La URL de la imagen es obligatoria")
         @URL(protocol = "https", message = "La imagen debe ser una URL válida que utilice HTTPS")
         @Size(max = 500, message = "La URL de la imagen no puede superar los 500 caracteres")
-        String imagen
+        String imagen,
+
+        @NotBlank(message = "La contraseña es obligatoria")
+        @Size(min = 8, message = "La contraseña debe tener al menos 8 caracteres")
+        String password
 ) {
 }
