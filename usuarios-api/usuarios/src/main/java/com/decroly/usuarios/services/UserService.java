@@ -1,12 +1,17 @@
 package com.decroly.usuarios.services;
 
+import com.decroly.usuarios.dto.PaginaDto;
 import com.decroly.usuarios.dto.UserCrearDto;
 import com.decroly.usuarios.dto.UserDto;
-
-import java.util.List;
+import com.decroly.usuarios.model.User;
+import org.springframework.data.domain.Pageable;
+import org.springframework.transaction.annotation.Transactional;
 
 public interface UserService {
-    List<UserDto> listar();
+
+    @Transactional(readOnly = true)
+    PaginaDto<User> listar(Pageable pageable);
+
     UserDto buscarPorId(Long id);
     UserDto crear(UserCrearDto datos);
     UserDto modificar(Long id, UserCrearDto datos);

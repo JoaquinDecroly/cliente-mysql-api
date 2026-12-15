@@ -1,5 +1,6 @@
 package com.decroly.usuarios.services;
 
+import com.decroly.usuarios.dto.PaginaDto;
 import com.decroly.usuarios.dto.UserCrearDto;
 import com.decroly.usuarios.dto.UserDto;
 import com.decroly.usuarios.exceptions.EmailDuplicadoException;
@@ -8,10 +9,9 @@ import com.decroly.usuarios.exceptions.RecursoNoEncontradoException;
 import com.decroly.usuarios.model.User;
 import com.decroly.usuarios.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @Transactional
@@ -20,13 +20,10 @@ public class UserServiceJpa implements UserService {
 
     private final UserRepository userRepository;
 
-    @Override
     @Transactional(readOnly = true)
-    public List<UserDto> listar() {
-        return userRepository.findAll()
-                .stream()
-                .map(this::convertirADto)
-                .toList();
+    @Override
+    public PaginaDto<User> listar(Pageable pageable) {
+        return PaginaDto.desde(userRepository.findAll(pageable));
     }
 
     @Override
