@@ -8,7 +8,8 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "usuarios",
-       uniqueConstraints = @UniqueConstraint(name = "uk_usuarios_email", columnNames = "email"))
+       uniqueConstraints = {@UniqueConstraint(name = "uk_usuarios_email", columnNames = "email"),
+                           @UniqueConstraint(name = "uk_usuarios_username", columnNames = "username")})
 @Getter
 @Setter
 @NoArgsConstructor
@@ -25,6 +26,9 @@ public class User {
 
     @Column(nullable = false, length = 100)
     private String apellido;
+
+    @Column(nullable = false, length = 50, unique = true)
+    private String username;
 
     @Column(nullable = false, length = 150)
     private String email;
