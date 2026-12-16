@@ -15,11 +15,6 @@ public class datosIniciales {
 
         return args -> {
 
-            // Evitar duplicar los datos al reiniciar
-            if (usuarioRepository.count() > 0) {
-                return;
-            }
-
             String[][] usuarios = {
                     {"12", "Norma", "Torres Nevárez", "norma.torresnevarez", "norma.torresnevarez@peticiones.online", "https://i.pravatar.cc/500?u=norma.torresnevarez@peticiones.online"},
                     {"14", "Graciela", "Ponce Abeyta", "graciela.ponceabeyta", "graciela.ponceabeyta@peticiones.online", "https://i.pravatar.cc/500?u=graciela.ponceabeyta@peticiones.online"},
@@ -34,10 +29,14 @@ public class datosIniciales {
             };
 
             for (String[] datos : usuarios) {
+                String username = datos[3];
+
+                if (usuarioRepository.existsByUsername(username)) {
+                    continue;
+                }
 
                 User usuario = new User();
 
-                usuario.setId(Long.parseLong(datos[0]));
                 usuario.setNombre(datos[1]);
                 usuario.setApellido(datos[2]);
                 usuario.setUsername(datos[3]);

@@ -1,7 +1,6 @@
 package com.decroly.usuarios.dto;
 
 public record UserDto(
-        Long _id,
         Long id,
         String nombre,
         String apellido,
