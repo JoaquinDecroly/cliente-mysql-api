@@ -64,6 +64,7 @@ public class UserRestController {
     //---------------EXTRA----------------------
     private UserDto convertirADto(User user) {
         return new UserDto(
+                user.get_id(),
                 user.getId(),
                 user.getNombre(),
                 user.getApellido(),
