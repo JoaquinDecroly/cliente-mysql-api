@@ -8,10 +8,14 @@ import com.decroly.usuarios.exceptions.PeticionIncorrectaException;
 import com.decroly.usuarios.exceptions.RecursoNoEncontradoException;
 import com.decroly.usuarios.model.User;
 import com.decroly.usuarios.repositories.UserRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
 
 @Service
 @Transactional
@@ -19,6 +23,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserServiceJpa implements UserService {
 
     private final UserRepository userRepository;
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
 
     @Transactional(readOnly = true)
     @Override
@@ -34,13 +42,25 @@ public class UserServiceJpa implements UserService {
     }
 
     @Override
+    @Transactional
     public UserDto crear(UserCrearDto datos) {
-        comprobarEmailDisponible(datos.email(), null);
-
         User user = new User();
-        copiarDatos(datos, user);
+        user.set_id(UUID.randomUUID().toString().replace("-", "").substring(0, 24));
+        user.setId(
+                userRepository.findTopByOrderByIdDesc()
+                        .map(ultimo -> ultimo.getId() + 1)
+                        .orElse(1L)
+        );
 
-        return convertirADto(userRepository.save(user));
+        user.setNombre(datos.nombre());
+        user.setApellido(datos.apellido());
+        user.setUsername(datos.username());
+        user.setEmail(datos.email());
+        user.setImagen(datos.imagen());
+        user.setPassword(datos.password());
+
+        entityManager.persist(user);
+        return convertirADto(user);
     }
 
     @Override
